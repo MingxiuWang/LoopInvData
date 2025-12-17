@@ -1,0 +1,58 @@
+{
+	"nodes": {
+		"1_1": {
+			"cmd": "assign",
+			"lval": {
+				"Var": "xa_1"
+			},
+			"rval": {
+				"Const": "0"
+			}
+		},
+		"1_2": {
+			"cmd": "assign",
+			"lval": {
+				"Var": "ya_1"
+			},
+			"rval": {
+				"Const": "0"
+			}
+		},
+		"1_3": {
+			"cmd": "Assert",
+			"rval": {
+				"OP": ">=",
+				"arg0": {
+					"OP": "+",
+					"arg0": {
+						"Var": "xa_1"
+					},
+					"arg1": {
+						"OP": "*",
+						"arg0": {
+							"Var": "ya_1"
+						},
+						"arg1": {
+							"Const": "2"
+						}
+					}
+				},
+				"arg1": {
+					"Const": "0"
+				}
+			}
+		},
+		"ENTRY": {
+			"cmd": "SKIP"
+		},
+		"EXIT": {
+			"cmd": "SKIP"
+		}
+	},
+	"control-flow": [
+		[ "1_1", "1_2" ],
+		[ "1_2", "1_3" ],
+		[ "1_3", "EXIT" ],
+		[ "ENTRY", "1_1" ]
+	]
+}
